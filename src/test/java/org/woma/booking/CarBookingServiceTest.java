@@ -1,10 +1,10 @@
-package org.example.booking;
-import org.example.car.Brand;
-import org.example.car.Car;
-import org.example.car.CarRepository;
-import org.example.exception.ResourceNotFundException;
-import org.example.user.AppUser;
-import org.example.user.AppUserRepository;
+package org.woma.booking;
+import org.woma.car.Brand;
+import org.woma.car.Car;
+import org.woma.car.CarRepository;
+import org.woma.exception.ResourceNotFundException;
+import org.woma.user.AppUser;
+import org.woma.user.AppUserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

@@ -1,4 +1,4 @@
-package org.example.exception;
+package org.woma.exception;
 
 public class InvalidBookingDateException extends RuntimeException {
     public InvalidBookingDateException(String message) {

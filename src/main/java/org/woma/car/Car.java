@@ -1,4 +1,4 @@
-package org.example.car;
+package org.woma.car;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.Objects;

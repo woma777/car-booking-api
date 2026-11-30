@@ -1,4 +1,4 @@
-package org.example.exception;
+package org.woma.exception;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;

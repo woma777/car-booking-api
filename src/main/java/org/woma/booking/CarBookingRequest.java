@@ -1,4 +1,4 @@
-package org.example.booking;
+package org.woma.booking;
 import java.time.LocalDate;
 import java.util.UUID;
 public record CarBookingRequest(

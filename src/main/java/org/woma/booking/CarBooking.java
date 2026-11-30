@@ -1,7 +1,7 @@
-package org.example.booking;
+package org.woma.booking;
 import jakarta.persistence.*;
-import org.example.car.Car;
-import org.example.user.AppUser;
+import org.woma.car.Car;
+import org.woma.user.AppUser;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

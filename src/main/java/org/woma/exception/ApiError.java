@@ -1,4 +1,4 @@
-package org.example.exception;
+package org.woma.exception;
 import java.time.ZonedDateTime;
 import java.util.List;
 public record ApiError(

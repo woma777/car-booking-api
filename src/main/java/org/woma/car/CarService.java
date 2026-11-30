@@ -1,7 +1,7 @@
-package org.example.car;
-import org.example.booking.BookingStatus;
-import org.example.booking.CarBookingRepository;
-import org.example.exception.ResourceNotFundException;
+package org.woma.car;
+import org.woma.booking.BookingStatus;
+import org.woma.booking.CarBookingRepository;
+import org.woma.exception.ResourceNotFundException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Set;

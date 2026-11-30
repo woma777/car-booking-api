@@ -1,4 +1,4 @@
-package org.example.booking;
+package org.woma.booking;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

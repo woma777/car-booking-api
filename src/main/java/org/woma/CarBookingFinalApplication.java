@@ -1,9 +1,9 @@
-package org.example;
-import org.example.car.Brand;
-import org.example.car.Car;
-import org.example.car.CarRepository;
-import org.example.user.AppUser;
-import org.example.user.AppUserRepository;
+package org.woma;
+import org.woma.car.Brand;
+import org.woma.car.Car;
+import org.woma.car.CarRepository;
+import org.woma.user.AppUser;
+import org.woma.user.AppUserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

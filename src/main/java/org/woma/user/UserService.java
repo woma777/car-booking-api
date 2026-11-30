@@ -1,5 +1,5 @@
-package org.example.user;
-import org.example.exception.ResourceNotFundException;
+package org.woma.user;
+import org.woma.exception.ResourceNotFundException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.UUID;

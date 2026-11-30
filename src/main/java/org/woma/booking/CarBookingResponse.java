@@ -1,5 +1,5 @@
-package org.example.booking;
-import org.example.car.Brand;
+package org.woma.booking;
+import org.woma.car.Brand;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

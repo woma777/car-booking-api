@@ -1,4 +1,4 @@
-package org.example.booking;
+package org.woma.booking;
 
 public enum BookingStatus {
     ACTIVE,

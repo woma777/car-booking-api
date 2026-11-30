@@ -1,5 +1,5 @@
-package org.example.car;
-import org.example.booking.CarBookingRepository;
+package org.woma.car;
+import org.woma.booking.CarBookingRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

@@ -1,4 +1,4 @@
-package org.example.car;
+package org.woma.car;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

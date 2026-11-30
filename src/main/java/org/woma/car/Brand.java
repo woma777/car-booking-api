@@ -1,4 +1,4 @@
-package org.example.car;
+package org.woma.car;
 public enum Brand {
     TESLA,
     AUDI,

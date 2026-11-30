@@ -1,4 +1,4 @@
-package org.example.car;
+package org.woma.car;
 import java.math.BigDecimal;
 import java.util.UUID;
 public record CarResponse(

@@ -1,4 +1,4 @@
-package org.example.exception;
+package org.woma.exception;
 public class ResourceNotFundException extends RuntimeException{
     public ResourceNotFundException(String message) {
         super(message);

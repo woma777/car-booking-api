@@ -1,4 +1,4 @@
-package org.example.user;
+package org.woma.user;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

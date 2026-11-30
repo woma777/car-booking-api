@@ -1,11 +1,11 @@
-package org.example.booking;
-import org.example.car.Car;
-import org.example.car.CarRepository;
-import org.example.exception.DuplicateResourceException;
-import org.example.exception.InvalidBookingDateException;
-import org.example.exception.ResourceNotFundException;
-import org.example.user.AppUser;
-import org.example.user.AppUserRepository;
+package org.woma.booking;
+import org.woma.car.Car;
+import org.woma.car.CarRepository;
+import org.woma.exception.DuplicateResourceException;
+import org.woma.exception.InvalidBookingDateException;
+import org.woma.exception.ResourceNotFundException;
+import org.woma.user.AppUser;
+import org.woma.user.AppUserRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;

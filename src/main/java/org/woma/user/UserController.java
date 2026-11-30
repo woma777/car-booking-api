@@ -1,4 +1,4 @@
-package org.example.user;
+package org.woma.user;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
