@@ -73,7 +73,8 @@ public class CarBookingService {
         );
         CarBooking savedBooking =carBookingRepository.save(booking);
         return new CarBookingResponse(
-                savedBooking.getBookingId(),
+                //savedBooking.getBookingId()
+                UUID.randomUUID(),
                 savedBooking.getUser().getName(),
                 savedBooking.getCar().getRegNumber(),
                 savedBooking.getCar().getBrand(),
