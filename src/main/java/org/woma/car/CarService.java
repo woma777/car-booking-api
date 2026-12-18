@@ -48,7 +48,7 @@ public class CarService {
                 .collect(Collectors.toList());
     }
     private Set<UUID> getBookedCarIds() {
-        return carBookingRepository.findByStatus(BookingStatus.COMPLETED)
+        return carBookingRepository.findByStatus(BookingStatus.ACTIVE)
                 .stream()
                 .map(booking -> booking.getCar().getCarId())
                 .collect(Collectors.toSet());
