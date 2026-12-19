@@ -73,31 +73,14 @@ jobs:
           curl -X POST -H 'Content-type: application/json' --data "{\"text\":\":hammer_and_wrench: Building and deploying to Docker Hub...\"}" ${{ env.SLACK_WEBHOOK_URL }}
           mvn -B -ntp clean verify jib:build -Ddocker.image.tag=$BUILD_NUMBER
           curl -X POST -H 'Content-type: application/json' --data "{\"text\":\":white_check_mark: Successfully built and pushed to Docker Hub\"}" ${{ env.SLACK_WEBHOOK_URL }}
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: eu-central-1            # your instance's region
-
-      - name: Allow runner IP on port 22
-        run: |
-          RUNNER_IP=$(curl -s https://checkip.amazonaws.com)
-          echo "RUNNER_IP=$RUNNER_IP" >> $GITHUB_ENV
-          aws ec2 authorize-security-group-ingress \
-            --group-id ${{ secrets.EC2_SECURITY_GROUP_ID }} \
-            --protocol tcp --port 22 --cidr $RUNNER_IP/32
-
       - name: Setup SSH Agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ env.EC2_SSH_PRIVATE_KEY }}
-
       - name: SSH To EC2 and Deploy
         run: |
           curl -X POST -H 'Content-type: application/json' --data '{"text":":cloud: Deploying to AWS EC2..."}' ${{ env.SLACK_WEBHOOK_URL }}
-          ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 ec2-user@$EC2_PUBLIC_IP_ADDRESS << EOF
-            set -e
+          ssh -o StrictHostKeyChecking=no ec2-user@$EC2_PUBLIC_IP_ADDRESS << EOF
             cd ~
             sed -i 's|image: '"$DOCKER_USERNAME"'/'"$DOCKER_IMAGE_NAME"':.*$|image: '"$DOCKER_USERNAME"'/'"$DOCKER_IMAGE_NAME"':'"$BUILD_NUMBER"'|' docker-compose.yml
             docker-compose pull
@@ -107,14 +90,14 @@ jobs:
             echo "$BUILD_NUMBER" > build-number.txt
           EOF
           curl -X POST -H 'Content-type: application/json' --data "{\"text\":\":tada: Successfully deployed to AWS EC2\"}" ${{ env.SLACK_WEBHOOK_URL }}
-
-      - name: Remove runner IP from security group
-        if: always()
-        run: |
-          aws ec2 revoke-security-group-ingress \
-            --group-id ${{ secrets.EC2_SECURITY_GROUP_ID }} \
-            --protocol tcp --port 22 --cidr $RUNNER_IP/32
-
       - name: Send slack message with status
         if: always()
         run: |
+          if [ "${{ job.status }}" == "success" ]; then
+            EMOJI=":tada:"
+            MESSAGE="Deployment completed successfully!"
+          else
+            EMOJI=":x:"
+            MESSAGE="Deployment failed!"
+          fi
+          curl -X POST -H 'Content-type: application/json' --data "{\"text\":\"$EMOJI $MESSAGE - Job status: ${{ job.status }}\"}" ${{ env.SLACK_WEBHOOK_URL }}
