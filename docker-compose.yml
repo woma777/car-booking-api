@@ -1,6 +1,6 @@
 services:
   product-service:
-      container_name: product
+      container_name: car-booking
 #      image: amigoscode/product-service:jibMaven
       build:
         context: .

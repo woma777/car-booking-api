@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_USER: amigoscode
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: jfs
+      POSTGRES_DB: carBookingDb
     ports:
       - "5333:5432"
     restart: unless-stopped
